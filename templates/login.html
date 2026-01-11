@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">Hostel Management System - Login</div>
+<div class="container">
+<div class="card">
+<form method="POST">
+    <label>Select Role</label>
+    <select name="role" required>
+        <option value="admin">Admin</option>
+        <option value="student">Student</option>
+    </select>
+
+    <label>User ID</label>
+    <input type="text" name="id" placeholder="Enter ID" required>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter Password" required>
+
+    <button type="submit">Login</button>
+</form>
+
+<br>
+<form action="/reset_password" method="POST">
+    <label>Reset Password using Email</label>
+    <input type="email" name="email" placeholder="Enter registered email" required>
+    <button type="submit">Send Reset Link</button>
+</form>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+</div>
+</div>
+</body>
+</html>

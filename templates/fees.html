@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Fee Management</div>
+<div class="container">
+<div class="card">
+<table>
+<tr><th>Student</th><th>Hostel Due</th><th>Mess Due</th><th>Total</th><th>Send Notice</th></tr>
+{% for s in students %}
+<tr>
+<td>{{ s.student_id }}</td>
+<td>₹{{ s.hostel_due }}</td>
+<td>₹{{ s.mess_due }}</td>
+<td>₹{{ s.hostel_due + s.mess_due }}</td>
+<td><button onclick="alert('Warning notice sent to {{ s.student_id }}')">Warn</button></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+<button class="back-btn" onclick="location.href='/admin'">Back</button>
+</div>
+</body>
+</html>

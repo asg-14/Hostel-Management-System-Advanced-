@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Complaints & Reply</div>
+<div class="container">
+<div class="card">
+<table>
+<tr><th>ID</th><th>Complaint</th><th>Reply</th><th>Status</th><th>Action</th></tr>
+{% for c in complaints %}
+<tr>
+<td>{{ c.comp_id }}</td>
+<td>{{ c.complaint }}</td>
+<td>
+<form method="POST">
+    <textarea name="reply" placeholder="Reply" required></textarea>
+    <input type="hidden" name="cid" value="{{ c.comp_id }}">
+    <button name="reply">Send</button>
+</form>
+</td>
+<td>{{ c.read_status }}</td>
+<td>
+<form method="POST">
+    <input type="hidden" name="cid" value="{{ c.comp_id }}">
+    <button name="read">Mark Read</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+<button class="back-btn" onclick="location.href='/admin'">Back</button>
+</div>
+</body>
+</html>

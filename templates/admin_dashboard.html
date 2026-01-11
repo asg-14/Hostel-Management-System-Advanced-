@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="navbar">Admin Dashboard</div>
+<div class="container">
+
+<div class="card">
+    <h3>Occupancy: {{ occ }} beds occupied</h3>
+    <h3>Pending Complaints: {{ pcomp }}</h3>
+    <h3>Fee Collection Pending: ₹{{ due }}</h3>
+    <h3>Total Applications: {{ apps }}</h3>
+</div>
+
+<div class="card">
+    <h3>Room Change Requests</h3>
+    <form action="/handle_room_change" method="POST">
+        <input name="student_id" placeholder="Student ID" required>
+        <select name="action">
+            <option value="Approved">Approve</option>
+            <option value="Declined">Decline</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+    {% if msg %}
+    <p>{{ msg }}</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <button onclick="location.href='/allocate'">Allocate</button>
+    <button onclick="location.href='/rooms'">Room Management</button>
+    <button onclick="location.href='/fees'">Fee Management</button>
+    <button onclick="location.href='/complaints'">Complaints & Reply</button>
+    <button onclick="location.href='/notices'">Notices</button>
+    <button onclick="location.href='/attendance'">Attendance Management</button>
+    <button onclick="location.href='/leave_admin'">Leave Requests</button>
+</div>
+
+</div>
+<button style="float:right; background:#c0392b;"
+        onclick="location.href='/logout'">
+    Logout
+</button>
+
+</body>
+</html>

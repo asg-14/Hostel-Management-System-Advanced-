@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Leave Requests</div>
+<div class="container">
+<div class="card">
+<table><tr><th>ID</th><th>Request</th><th>Status</th><th>Action</th></tr>
+{% for l in leaves %}
+<tr>
+<td>{{ l.leave_id }}</td><td>{{ l.request }}</td><td>{{ l.status }}</td>
+<td>
+<form method="POST">
+<select name="status"><option>Approved</option><option>Declined</option></select>
+<input type="hidden" name="lid" value="{{ l.leave_id }}">
+<button>Submit</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+<button class="back-btn" onclick="location.href='/admin'">Back</button>
+</div>
+</body>
+</html>

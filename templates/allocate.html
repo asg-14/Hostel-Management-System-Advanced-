@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">Allocate Room</div>
+
+<div class="container">
+
+    <!-- Available Rooms -->
+    <div class="card">
+        <h3>Available Rooms</h3>
+        {% for r in rooms %}
+            <p>{{ r.room_no }} ({{ r.type }}, {{ r.sharing }})</p>
+        {% endfor %}
+    </div>
+
+    <!-- Allocation Form -->
+    <div class="card">
+        <form method="POST">
+
+            <label><strong>Student Registration Number</strong></label>
+            <input type="text" name="reg" required>
+
+            <label><strong>Student Name</strong></label>
+            <input type="text" name="name" required>
+
+            <label><strong>Room Number</strong></label>
+            <input type="text" name="room" required>
+
+            <label><strong>Bed Number (for Double Room)</strong></label>
+            <select name="bed">
+                <option value="">Not Applicable</option>
+                <option value="1">Bed 1</option>
+                <option value="2">Bed 2</option>
+            </select>
+
+            <label><strong>Mess Included</strong></label>
+            <select name="mess" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label><strong>Email ID</strong></label>
+            <input type="email" name="email" required>
+
+            <label><strong>Phone Number</strong></label>
+            <input type="text" name="phone" required>
+
+            <label><strong>Set Login Password for Student</strong></label>
+            <input type="password" name="password" required>
+
+            <br><br>
+            <button type="submit">Allocate</button>
+        </form>
+    </div>
+
+    <button class="back-btn" onclick="location.href='/admin'">Back</button>
+
+</div>
+
+</body>
+</html>

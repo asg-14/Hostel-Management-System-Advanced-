@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Fee Payment</div>
+<div class="container">
+<div class="card">
+    <h3>Hostel Fee: ₹{{ hostel }}/month</h3>
+    <h3>Mess Fee: ₹{{ mess }}/month</h3>
+    <h3>Total Due: ₹{{ total }}</h3>
+    <button onclick="alert('Payment Successful')">Pay Now</button>
+</div>
+<button class="back-btn" onclick="location.href='/student'">Back</button>
+</div>
+</body>
+</html>

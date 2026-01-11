@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Attendance Management</div>
+<div class="container">
+<div class="card">
+<form method="POST">
+    <input name="id" placeholder="Student ID" required>
+    <input type="date" name="date" required>
+    <select name="status"><option>Present</option><option>Absent</option></select>
+    <button>Update</button>
+</form>
+</div>
+
+<div class="card">
+<table><tr><th>Student</th><th>Date</th><th>Status</th></tr>
+{% for a in records %}
+<tr><td>{{ a.student_id }}</td><td>{{ a.date }}</td><td>{{ a.status }}</td></tr>
+{% endfor %}
+</table>
+</div>
+<button class="back-btn" onclick="location.href='/admin'">Back</button>
+</div>
+</body>
+</html>

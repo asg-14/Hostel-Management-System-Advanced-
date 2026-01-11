@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Student Dashboard</div>
+<div class="container">
+<div class="card">
+    <h3>Room: {{ room.room_no }} ({{ room.type }}, {{ room.sharing }})</h3>
+    <h3>Fee: {{ fee.status }} | Hostel Due: ₹{{ fee.hostel_due }} | Mess Due: ₹{{ fee.mess_due }}</h3>
+</div>
+
+<div class="card">
+    <h3>Notices</h3>
+    {% for n in notices %}<p>{{ n.notice }}</p>{% endfor %}
+</div>
+
+<div class="card">
+<button onclick="location.href='/pay_fee'">Fee Payment</button>
+<button onclick="location.href='/grievance'">Grievances</button>
+<button onclick="location.href='/attendance_view'">Attendance</button>
+<button onclick="location.href='/leave_student'">Leave Request</button>
+</div>
+
+</div>
+</body>
+</html>

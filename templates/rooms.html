@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Room Management</div>
+<div class="container">
+<div class="card">
+<table>
+<tr><th>Room</th><th>Type</th><th>Sharing</th><th>Occupied Beds</th></tr>
+{% for r in rooms %}
+<tr><td>{{ r.room_no }}</td><td>{{ r.type }}</td><td>{{ r.sharing }}</td><td>{{ r.occupied_beds }}</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<form method="POST">
+    <h3>Add Room</h3>
+    <input name="room" placeholder="Room Number" required>
+    <select name="type"><option>AC</option><option>Non-AC</option></select>
+    <select name="share"><option>Single</option><option>Double</option></select>
+    <button name="add">Add</button>
+</form>
+
+<form method="POST">
+    <h3>Delete Room</h3>
+    <input name="room" placeholder="Room Number" required>
+    <button name="del">Delete</button>
+</form>
+</div>
+
+<button class="back-btn" onclick="location.href='/admin'">Back</button>
+</div>
+</body>
+</html>

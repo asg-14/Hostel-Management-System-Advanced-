@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="navbar">Your Attendance</div>
+<div class="container">
+<div class="card">
+<table><tr><th>Date</th><th>Status</th></tr>
+{% for a in records %}
+<tr><td>{{ a.date }}</td><td>{{ a.status }}</td></tr>
+{% endfor %}
+</table>
+</div>
+<button class="back-btn" onclick="location.href='/student'">Back</button>
+</div>
+</body>
+</html>
