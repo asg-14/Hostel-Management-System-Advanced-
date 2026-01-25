@@ -68,6 +68,20 @@ def admin():
     if session.get("role") != "admin":
         return redirect("/")
 
+    # Aggregate Functions
+    cursor.execute("SELECT COUNT(*) AS total_students FROM users WHERE role='student'")
+    total_students = cursor.fetchone()["total_students"]
+
+    cursor.execute("SELECT COUNT(*) AS total_rooms FROM rooms")
+    total_rooms = cursor.fetchone()["total_rooms"]
+
+    cursor.execute("SELECT AVG(hostel_due + mess_due) AS avg_fee FROM fees")
+    avg_fee = cursor.fetchone()["avg_fee"]
+
+    cursor.execute("SELECT MAX(hostel_due + mess_due) AS max_fee FROM fees")
+    max_fee = cursor.fetchone()["max_fee"]
+
+    # Existing Dashboard Stats
     cursor.execute("SELECT SUM(occupied_beds) AS occ FROM rooms")
     occ = cursor.fetchone()["occ"] or 0
 
@@ -86,8 +100,13 @@ def admin():
 
     return render_template(
         "admin_dashboard.html",
-        occ=occ, pcomp=pcomp, apps=apps, due=due_amt, notices=notes
+        occ=occ, pcomp=pcomp, apps=apps, due=due_amt, notices=notes,
+        total_students=total_students,
+        total_rooms=total_rooms,
+        avg_fee=avg_fee,
+        max_fee=max_fee
     )
+
 
 # ---------- ALLOCATE STUDENT ----------
 @app.route("/allocate", methods=["GET", "POST"])
@@ -167,6 +186,41 @@ def rooms():
 
     cursor.execute("SELECT * FROM rooms")
     return render_template("rooms.html", rooms=cursor.fetchall())
+# ---------- Join Query Report ----------
+@app.route("/join_report")
+def join_report():
+    if session.get("role") != "admin":
+        return redirect("/")
+
+    cursor.execute("""
+        SELECT a.student_name, r.room_no, r.type, f.hostel_due, f.mess_due
+        FROM allocation a
+        JOIN rooms r ON a.room_no = r.room_no
+        JOIN fees f ON a.student_id = f.student_id
+    """)
+    data = cursor.fetchall()
+    return render_template("join_report.html", data=data)
+
+# ---------- VIEW BASED REPORT ----------
+@app.route("/view_report")
+def view_report():
+    if session.get("role") != "admin":
+        return redirect("/")
+
+    cursor.execute("SELECT * FROM student_full_info")  # MySQL VIEW
+    data = cursor.fetchall()
+    return render_template("view_report.html", data=data)
+
+# ---------- TRIGGER DEMO DELETE ----------
+@app.route("/delete_student", methods=["POST"])
+def delete_student():
+    if session.get("role") != "admin":
+        return redirect("/")
+
+    sid = request.form["sid"]
+    cursor.execute("DELETE FROM users WHERE id=%s", (sid,))
+    db.commit()
+    return redirect("/admin")
 
 # ---------- FEE MANAGEMENT ----------
 @app.route("/fees")

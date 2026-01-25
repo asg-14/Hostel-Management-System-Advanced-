@@ -4,9 +4,12 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+
 <div class="navbar">Admin Dashboard</div>
+
 <div class="container">
 
+<!-- ================= DASHBOARD SUMMARY ================= -->
 <div class="card">
     <h3>Occupancy: {{ occ }} beds occupied</h3>
     <h3>Pending Complaints: {{ pcomp }}</h3>
@@ -14,6 +17,16 @@
     <h3>Total Applications: {{ apps }}</h3>
 </div>
 
+<!-- ================= AGGREGATE FUNCTION REPORTS ================= -->
+<div class="card">
+    <h2>Database Summary Reports (Aggregate Functions)</h2>
+    <p><b>Total Students:</b> {{ total_students }}</p>
+    <p><b>Total Rooms:</b> {{ total_rooms }}</p>
+    <p><b>Average Pending Fee:</b> ₹{{ avg_fee }}</p>
+    <p><b>Maximum Pending Fee:</b> ₹{{ max_fee }}</p>
+</div>
+
+<!-- ================= ROOM CHANGE REQUESTS ================= -->
 <div class="card">
     <h3>Room Change Requests</h3>
     <form action="/handle_room_change" method="POST">
@@ -29,8 +42,27 @@
     {% endif %}
 </div>
 
+<!-- ================= DATABASE REPORTS (JOIN + VIEW) ================= -->
 <div class="card">
-    <button onclick="location.href='/allocate'">Allocate</button>
+    <h2>Advanced Database Reports</h2>
+    <button onclick="location.href='/join_report'">JOIN Query Report</button>
+    <button onclick="location.href='/view_report'">VIEW Report (Student Full Info)</button>
+</div>
+
+<!-- ================= TRIGGER DEMO: DELETE STUDENT ================= -->
+<div class="card">
+    <h2>Trigger Demonstration</h2>
+    <p>Try deleting an allocated student (Trigger will block it)</p>
+    <form method="POST" action="/delete_student">
+        <input name="sid" placeholder="Student ID to Delete" required>
+        <button type="submit" style="background:#e74c3c;">Delete Student</button>
+    </form>
+</div>
+
+<!-- ================= ADMIN OPERATIONS ================= -->
+<div class="card">
+    <h2>Admin Operations</h2>
+    <button onclick="location.href='/allocate'">Allocate Student</button>
     <button onclick="location.href='/rooms'">Room Management</button>
     <button onclick="location.href='/fees'">Fee Management</button>
     <button onclick="location.href='/complaints'">Complaints & Reply</button>
@@ -40,7 +72,9 @@
 </div>
 
 </div>
-<button style="float:right; background:#c0392b;"
+
+<!-- ================= LOGOUT BUTTON ================= -->
+<button style="position:fixed; top:10px; right:10px; background:#c0392b; color:white; padding:10px 15px; border:none; border-radius:5px; cursor:pointer;"
         onclick="location.href='/logout'">
     Logout
 </button>

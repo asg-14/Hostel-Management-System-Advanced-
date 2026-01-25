@@ -1,0 +1,15 @@
+<h2>VIEW Report (student_full_info)</h2>
+<table border="1">
+<tr><th>ID</th><th>Name</th><th>Room</th><th>Type</th><th>Hostel Fee</th><th>Mess Fee</th></tr>
+{% for d in data %}
+<tr>
+<td>{{ d.id }}</td>
+<td>{{ d.student_name }}</td>
+<td>{{ d.room_no }}</td>
+<td>{{ d.type }}</td>
+<td>{{ d.hostel_due }}</td>
+<td>{{ d.mess_due }}</td>
+</tr>
+{% endfor %}
+</table>
+<button onclick="history.back()">Back</button>
